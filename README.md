@@ -1,5 +1,7 @@
 # Kaalam - Age and Date Calculator
 
+**Live:** https://vikaskapuganti.github.io/age-date-calculator/
+
 A small, interactive date toolkit that runs fully in the browser:
 
 - **Age**: exact age in years, months and days, days/weeks/hours lived, the weekday you were born, days to your next birthday, and a "life in weeks" grid you can hover over.
