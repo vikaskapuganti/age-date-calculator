@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaalam - Age and Date Calculator</title>
+  <meta name="description" content="Exact age, days between dates, day of the week for any date, and live countdowns.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <p class="brand">Kaalam</p>
+    <h1>Age and date calculator</h1>
+    <p class="today" id="todayLine"></p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Calculators">
+    <button role="tab" id="tab-age" aria-controls="age" aria-selected="true">Age</button>
+    <button role="tab" id="tab-between" aria-controls="between" aria-selected="false" tabindex="-1">Between dates</button>
+    <button role="tab" id="tab-day" aria-controls="day" aria-selected="false" tabindex="-1">Day finder</button>
+    <button role="tab" id="tab-count" aria-controls="count" aria-selected="false" tabindex="-1">Countdown</button>
+  </nav>
+
+  <main>
+    <!-- Age -->
+    <section class="panel" id="age" role="tabpanel" aria-labelledby="tab-age">
+      <label class="field">
+        <span>Date of birth</span>
+        <input type="date" id="birth">
+      </label>
+
+      <div class="hero" aria-live="polite">
+        <div><span class="big" id="ageY">0</span><span class="unit">years</span></div>
+        <div><span class="big" id="ageM">0</span><span class="unit">months</span></div>
+        <div><span class="big" id="ageD">0</span><span class="unit">days</span></div>
+      </div>
+      <p class="note" id="ageNote"></p>
+
+      <dl class="stats">
+        <div><dt>Days lived</dt><dd id="ageDays">0</dd></div>
+        <div><dt>Weeks lived</dt><dd id="ageWeeks">0</dd></div>
+        <div><dt>Months lived</dt><dd id="ageMonths">0</dd></div>
+        <div><dt>Hours, roughly</dt><dd id="ageHours">0</dd></div>
+      </dl>
+
+      <div class="life">
+        <h2>Your life in weeks</h2>
+        <p class="caption" id="lifeCaption">Each square is one week. Move over a square to see that week.</p>
+        <div class="grid" id="lifeGrid" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Between dates -->
+    <section class="panel" id="between" role="tabpanel" aria-labelledby="tab-between" hidden>
+      <div class="row">
+        <label class="field"><span>From</span><input type="date" id="from"></label>
+        <button class="swap" id="swap" type="button" aria-label="Swap the two dates">&#8646;</button>
+        <label class="field"><span>To</span><input type="date" id="to"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="includeEnd"> Count the end date too</label>
+
+      <div class="hero" aria-live="polite">
+        <div><span class="big" id="btY">0</span><span class="unit">years</span></div>
+        <div><span class="big" id="btM">0</span><span class="unit">months</span></div>
+        <div><span class="big" id="btD">0</span><span class="unit">days</span></div>
+      </div>
+
+      <dl class="stats">
+        <div><dt>Total days</dt><dd id="btDays">0</dd></div>
+        <div><dt>Weeks</dt><dd id="btWeeks">0</dd></div>
+        <div><dt>Working days</dt><dd id="btWork">0</dd></div>
+        <div><dt>Weekend days</dt><dd id="btWeekend">0</dd></div>
+      </dl>
+      <div class="bar" aria-hidden="true"><span id="btBar"></span></div>
+      <p class="note" id="btNote"></p>
+    </section>
+
+    <!-- Day finder -->
+    <section class="panel" id="day" role="tabpanel" aria-labelledby="tab-day" hidden>
+      <label class="field"><span>Any date</span><input type="date" id="pick"></label>
+      <div class="chips" id="dayChips">
+        <button type="button" data-date="1947-08-15">15 Aug 1947</button>
+        <button type="button" data-date="1950-01-26">26 Jan 1950</button>
+        <button type="button" data-date="1969-07-20">Moon landing</button>
+        <button type="button" data-date="2000-01-01">1 Jan 2000</button>
+        <button type="button" data-date="today">Today</button>
+      </div>
+
+      <div class="page-wrap">
+        <div class="page" id="page" aria-live="polite">
+          <p class="page-month" id="pgMonth"></p>
+          <p class="page-date" id="pgDate"></p>
+          <p class="page-day" id="pgDay"></p>
+        </div>
+        <ul class="facts" id="facts"></ul>
+      </div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="panel" id="count" role="tabpanel" aria-labelledby="tab-count" hidden>
+      <div class="row">
+        <label class="field"><span>Counting down to</span><input type="text" id="cdLabel" maxlength="40" placeholder="My birthday"></label>
+        <label class="field"><span>Date</span><input type="date" id="cdDate"></label>
+      </div>
+      <div class="chips" id="cdChips">
+        <button type="button" data-cd="birthday">My birthday</button>
+        <button type="button" data-cd="newyear">New Year</button>
+        <button type="button" data-cd="republic">Republic Day</button>
+        <button type="button" data-cd="independence">Independence Day</button>
+      </div>
+
+      <p class="cd-title" id="cdTitle"></p>
+      <div class="clock" aria-live="off">
+        <div><span id="cdD">0</span><small>days</small></div>
+        <div><span id="cdH">00</span><small>hours</small></div>
+        <div><span id="cdM">00</span><small>minutes</small></div>
+        <div><span id="cdS">00</span><small>seconds</small></div>
+      </div>
+      <p class="note" id="cdNote"></p>
+    </section>
+  </main>
+
+  <footer>Works offline. Nothing you type leaves this page.</footer>
+
+  <script src="dates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
